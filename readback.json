@@ -1,0 +1,20 @@
+{
+  "model": "course.learner_kentdphan.case_selection_model",
+  "model_description": "This model gives each case a score, a relative risk indicator for training; a score is never a finding about a taxpayer.",
+  "aliases": {
+    "champion": "1"
+  },
+  "versions": [
+    {
+      "version": "1",
+      "run_id": "dafa3a79664e4f70b8ffb9aa5cc13748",
+      "description": "Version 1 was trained on the course's training table course.returns.model_train with week 4's twelve features, from filing_status through deduction_to_agi."
+    },
+    {
+      "version": "2",
+      "run_id": "9803c86872e6409da4acb8845c6f4f72",
+      "description": "Rolled back: the case review team's message (case-review-message.md) shows the candidate missed 6 returns with other income above $15,000, from CS-2026-0412 through CS-2026-0440, because it was trained without the other income field, so champion is back on version 1."
+    }
+  ],
+  "read_at": "2026-12-11T15:33:40+00:00"
+}

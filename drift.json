@@ -1,0 +1,7 @@
+{
+  "feature": "other_income_amt",
+  "training_average": 7584.05,
+  "batch_average": 14959.356,
+  "action": "accept",
+  "reason": "other_income_amt nearly doubled in the replayed batch (7,584.05 in training against 14,959.356 in the batch), but I accept: champion version 1 was trained with other_income_amt among its twelve features and still answers every call, and the version trained without it (2) is already rolled back. Next I will watch whether other_income_amt keeps rising in later batches and whether it starts deciding the score on its own, and after that tax_to_agi, the next feature that moved."
+}

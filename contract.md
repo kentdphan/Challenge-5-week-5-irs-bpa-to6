@@ -4,12 +4,12 @@ What `get_score`'s call to the endpoint promises. Fill each part in your own wor
 
 ## Fields in
 
-<!-- Name all twelve fields, in order, and say which are required. Copy the names from given/signature.json: its "inputs" lists them in order, and "required": true marks a required one. -->
+Twelve fields go in, in this order, and every one of them is required (given/signature.json marks each `"required": true`): filing_status, wages_amt, taxable_interest_amt, other_income_amt, total_income, agi_amt, deduction_amt, deduction_missing, total_tax_amt, withholding_amt, tax_to_agi, deduction_to_agi. get_score sends them as one row, in this order, under `dataframe_split`.
 
 ## Back on success
 
-<!-- The status code (a number, such as 200), and where the score is in the response. The last line of get_score in scoring.py shows where it reads the score. -->
+On success the endpoint answers with status code 200, and the score is the first value under `predictions` in the response body: get_score returns `r.json()["predictions"][0]`. The endpoint answers "yes" or "no", and that is the score.
 
 ## Back on failure
 
-<!-- What get_score returns when the call is refused, gets a bad request, or gets no answer in time. Name each case and its status code; the description of get_score in scoring.py lists them. -->
+When the call is refused (status 401 or 403), when it gets a bad request (status 400, or another 4xx), or when no answer comes in time (the 30-second timeout runs out), get_score returns "no score now" instead of a score.
